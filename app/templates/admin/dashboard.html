@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Admin Dashboard Header -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2 class="text-gradient">⚙️ Admin Dashboard</h2>
+        <p class="text-muted">Platform oversight, analytics, and user management.</p>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="stats-grid mb-4">
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <h2 class="stat-value" id="total-users">0</h2>
+        <p class="stat-label">Total Users</p>
+        <span class="stat-change" id="users-change">+0 this month</span>
+    </div>
+
+    <div class="stat-card" style="background: linear-gradient(135deg, #20c997 0%, #17a2b8 100%);">
+        <div class="stat-icon">🌾</div>
+        <h2 class="stat-value" id="total-crops">0</h2>
+        <p class="stat-label">Active Crops</p>
+        <span class="stat-change" id="crops-change">Available</span>
+    </div>
+
+    <div class="stat-card" style="background: linear-gradient(135deg, #fd7e14 0%, #ffc107 100%);">
+        <div class="stat-icon">📦</div>
+        <h2 class="stat-value" id="total-orders">0</h2>
+        <p class="stat-label">Total Orders</p>
+        <span class="stat-change" id="orders-change">All time</span>
+    </div>
+
+    <div class="stat-card" style="background: linear-gradient(135deg, #6f42c1 0%, #e83e8c 100%);">
+        <div class="stat-icon">💰</div>
+        <h2 class="stat-value" id="total-revenue">₹0</h2>
+        <p class="stat-label">Platform Revenue</p>
+        <span class="stat-change" id="revenue-change">Total earnings</span>
+    </div>
+</div>
+
+<!-- Analytics Charts -->
+<div class="charts-grid mb-4">
+    <!-- Platform Revenue Trend -->
+    <div class="chart-card" style="grid-column: 1 / -1;">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">📈 Platform Revenue Trend</h5>
+                <p class="chart-subtitle">Last 12 months</p>
+            </div>
+        </div>
+        <div class="chart-container tall">
+            <canvas id="revenueTrendChart"></canvas>
+        </div>
+    </div>
+
+    <!-- User Growth Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">👥 User Growth</h5>
+                <p class="chart-subtitle">Farmers vs Restaurants</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="userGrowthChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Orders by Category Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">📊 Orders by Category</h5>
+                <p class="chart-subtitle">Category distribution</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Demanded Crops -->
+    <div class="chart-card" style="grid-column: 1 / -1;">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">🌟 Top Demanded Crops</h5>
+                <p class="chart-subtitle">Most popular products</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="cropDemandChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- User Management Table -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="glass-card">
+            <div class="card-header">
+                <h5 class="mb-0">👤 All Users</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="modern-table" id="users-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Location</th>
+                                <th>Contact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function loadStats() {
+        const token = localStorage.getItem('access_token');
+        if (!token) return window.location.href = '/login.html';
+
+        const stats = await ChartUtils.fetchData('/api/admin/stats');
+        if (stats) {
+            document.getElementById('total-users').textContent = stats.total_users || 0;
+            document.getElementById('total-crops').textContent = stats.total_crops || 0;
+            document.getElementById('total-orders').textContent = stats.total_orders || 0;
+            document.getElementById('total-revenue').textContent = ChartUtils.formatCurrency(stats.total_revenue || 0);
+
+            // Animate counters
+            ChartUtils.animateValue('total-users', 0, stats.total_users || 0, 1000);
+            ChartUtils.animateValue('total-crops', 0, stats.total_crops || 0, 1000);
+            ChartUtils.animateValue('total-orders', 0, stats.total_orders || 0, 1000);
+        }
+    }
+
+    async function loadAnalytics() {
+        const token = localStorage.getItem('access_token');
+        if (!token) return;
+
+        try {
+            const analytics = await ChartUtils.fetchData('/api/admin/analytics');
+            if (analytics) {
+                createCharts(analytics);
+            }
+        } catch (error) {
+            console.error('Error loading analytics:', error);
+        }
+    }
+
+    function createCharts(analytics) {
+        // Revenue Trend Chart
+        if (analytics.revenue_trend && analytics.revenue_trend.length > 0) {
+            const labels = analytics.revenue_trend.map(r =>
+                `${ChartUtils.getMonthName(r.month)} ${r.year}`
+            );
+            const data = analytics.revenue_trend.map(r => r.revenue);
+
+            ChartUtils.createLineChart('revenueTrendChart', labels, [{
+                label: 'Revenue (₹)',
+                data: data,
+                borderColor: ChartUtils.colors.primary,
+                backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                fill: true
+            }]);
+        }
+
+        // User Growth Chart
+        if (analytics.user_growth) {
+            // Since we have current stats, create a simple visualization
+            const labels = ['Farmers', 'Restaurants'];
+            const data = [
+                analytics.current_stats.farmers || 0,
+                analytics.current_stats.restaurants || 0
+            ];
+
+            ChartUtils.createBarChart('userGrowthChart', labels, [{
+                label: 'Users',
+                data: data,
+                backgroundColor: [ChartUtils.colors.primary, ChartUtils.colors.accent]
+            }]);
+        }
+
+        // Orders by Category Pie Chart
+        if (analytics.orders_by_category && analytics.orders_by_category.length > 0) {
+            const labels = analytics.orders_by_category.map(c => c.category);
+            const data = analytics.orders_by_category.map(c => c.count);
+
+            ChartUtils.createPieChart('categoryChart', labels, data);
+        }
+
+        // Top Demanded Crops Bar Chart
+        if (analytics.top_demanded_crops && analytics.top_demanded_crops.length > 0) {
+            const labels = analytics.top_demanded_crops.map(c => c.crop);
+            const data = analytics.top_demanded_crops.map(c => c.quantity);
+
+            ChartUtils.createBarChart('cropDemandChart', labels, [{
+                label: 'Quantity Ordered (kg)',
+                data: data,
+                backgroundColor: ChartUtils.colors.chartColors
+            }], {
+                indexAxis: 'y'
+            });
+        }
+    }
+
+    async function loadUsers() {
+        const token = localStorage.getItem('access_token');
+        if (!token) return;
+
+        const users = await ChartUtils.fetchData('/api/admin/users');
+        const tbody = document.querySelector('#users-table tbody');
+        tbody.innerHTML = '';
+
+        if (!users || users.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No users found</td></tr>';
+            return;
+        }
+
+        users.forEach(user => {
+            let roleClass = 'badge-primary';
+            switch (user.role) {
+                case 'farmer': roleClass = 'badge-success'; break;
+                case 'restaurant': roleClass = 'badge-info'; break;
+                case 'admin': roleClass = 'badge-danger'; break;
+            }
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>#${user.id}</strong></td>
+                <td>${user.username}</td>
+                <td>${user.email}</td>
+                <td><span class="badge ${roleClass}">${user.role.toUpperCase()}</span></td>
+                <td>${user.location || '-'}</td>
+                <td>${user.contact_info || '-'}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    // Initialize dashboard
+    loadStats();
+    loadAnalytics();
+    loadUsers();
+</script>
+{% endblock %}

@@ -1,0 +1,52 @@
+{
+    "vegetables": {
+        "tomato": "https://images.unsplash.com/photo-1607305387299-a3d9611cd469?w=300&h=300&fit=crop",
+        "carrot": "https://images.unsplash.com/photo-1546548970-146fdb0116b9?w=300&h=300&fit=crop",
+        "potato": "https://images.unsplash.com/photo-1591179482967-5643018ff74a?w=300&h=300&fit=crop",
+        "onion": "https://images.unsplash.com/photo-1580201092675-a0a6a6cafbb1?w=300&h=300&fit=crop",
+        "spinach": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300&h=300&fit=crop",
+        "brinjal": "https://images.unsplash.com/photo-1621334146829-f252a46d9c8f?w=300&h=300&fit=crop",
+        "eggplant": "https://images.unsplash.com/photo-1621334146829-f252a46d9c8f?w=300&h=300&fit=crop",
+        "capsicum": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=300&h=300&fit=crop",
+        "bell pepper": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=300&h=300&fit=crop",
+        "cabbage": "https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?w=300&h=300&fit=crop",
+        "cauliflower": "https://images.unsplash.com/photo-1568584711271-e88a6e6e4c3e?w=300&h=300&fit=crop",
+        "broccoli": "https://images.unsplash.com/photo-1584270354950-c4577a5c8b48?w=300&h=300&fit=crop",
+        "lettuce": "https://images.unsplash.com/photo-1622206151226-18ca2c9ab4a1?w=300&h=300&fit=crop",
+        "cucumber": "https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=300&h=300&fit=crop",
+        "pumpkin": "https://images.unsplash.com/photo-1569976710208-b52636b52c09?w=300&h=300&fit=crop",
+        "beetroot": "https://images.unsplash.com/photo-1598030105218-34038e7d1b5a?w=300&h=300&fit=crop",
+        "radish": "https://images.unsplash.com/photo-1597003272460-c19f52a17f21?w=300&h=300&fit=crop",
+        "corn": "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300&h=300&fit=crop",
+        "peas": "https://images.unsplash.com/photo-1587735243615-c03f25aaff15?w=300&h=300&fit=crop",
+        "beans": "https://images.unsplash.com/photo-1611483967720-0c141c5f3f34?w=300&h=300&fit=crop"
+    },
+    "fruits": {
+        "apple": "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=300&h=300&fit=crop",
+        "banana": "https://images.unsplash.com/photo-1603833665858-e61d17a86224?w=300&h=300&fit=crop",
+        "mango": "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=300&h=300&fit=crop",
+        "orange": "https://images.unsplash.com/photo-1582979512210-99b6a53386f9?w=300&h=300&fit=crop",
+        "grape": "https://images.unsplash.com/photo-1601275177273-5dc7f574d1e1?w=300&h=300&fit=crop",
+        "watermelon": "https://images.unsplash.com/photo-1587049352846-4a222e784720?w=300&h=300&fit=crop",
+        "strawberry": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=300&h=300&fit=crop",
+        "pineapple": "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=300&h=300&fit=crop",
+        "papaya": "https://images.unsplash.com/photo-1617112848923-cc2234396a8d?w=300&h=300&fit=crop",
+        "guava": "https://images.unsplash.com/photo-1536511132770-e5058c7e8c46?w=300&h=300&fit=crop"
+    },
+    "grains": {
+        "rice": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300&h=300&fit=crop",
+        "wheat": "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=300&h=300&fit=crop",
+        "barley": "https://images.unsplash.com/photo-1595855759909-1cf4d1a93c61?w=300&h=300&fit=crop",
+        "oats": "https://images.unsplash.com/photo-1574635311852-f5f45146f4db?w=300&h=300&fit=crop",
+        "maize": "https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=300&h=300&fit=crop"
+    },
+    "spices": {
+        "turmeric": "https://images.unsplash.com/photo-1615485500834-bc10199bc727?w=300&h=300&fit=crop",
+        "chili": "https://images.unsplash.com/photo-1583454122186-0af89fbd0e33?w=300&h=300&fit=crop",
+        "coriander": "https://images.unsplash.com/photo-1618375569909-3c8616cf7733?w=300&h=300&fit=crop",
+        "cumin": "https://images.unsplash.com/photo-1596040033229-a0b6e2f7b9f0?w=300&h=300&fit=crop",
+        "ginger": "https://images.unsplash.com/photo-1599639957043-f3aa5c986398?w=300&h=300&fit=crop",
+        "garlic": "https://images.unsplash.com/photo-1588400792449-d2f1c0c7f0c0?w=300&h=300&fit=crop"
+    },
+    "default": "https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=300&h=300&fit=crop"
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="40" height="40">
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="#2d6a4f" opacity="0.1"/>
+  
+  <!-- Wheat stalk -->
+  <path d="M 45 70 L 45 35 M 40 40 L 45 35 L 50 40 M 40 45 L 45 40 L 50 45 M 40 50 L 45 45 L 50 50 M 40 55 L 45 50 L 50 55" 
+        stroke="#f77f00" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+  <!-- Hub/location pin -->
+  <path d="M 65 35 C 65 30 60 25 55 25 C 50 25 45 30 45 35 C 45 42 55 52 55 52 C 55 52 65 42 65 35 Z" 
+        fill="#2d6a4f"/>
+  <circle cx="55" cy="35" r="3" fill="white"/>
+  
+  <!-- Connecting line -->
+  <path d="M 50 55 Q 52 60 55 52" stroke="#40916c" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

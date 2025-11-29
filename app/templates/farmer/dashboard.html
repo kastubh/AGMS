@@ -1,0 +1,484 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Farmer Dashboard Header -->
+<div class="row mb-4">
+    <div class="col-md-12 d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="text-gradient" style="font-size: 2.5rem;">👨‍🌾 COMMAND CENTER</h2>
+            <p class="text-muted" style="font-family: 'Rajdhani'; font-size: 1.2rem;">SYSTEM STATUS: <span
+                    style="color: var(--neon-green);">ONLINE</span></p>
+        </div>
+        <div class="d-flex gap-3">
+            <div class="text-end">
+                <small class="text-muted d-block">MARKET TREND</small>
+                <span style="color: var(--neon-green); font-family: 'Orbitron';">▲ +12.4%</span>
+            </div>
+            <div class="text-end">
+                <small class="text-muted d-block">AI CONFIDENCE</small>
+                <span style="color: var(--neon-blue); font-family: 'Orbitron';">98.9%</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- AI Insights Section (New) -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="glass-card" style="border-color: var(--neon-purple);">
+            <div class="card-header">
+                <h5 style="color: var(--neon-purple);">🧠 AI CROP INTELLIGENCE</h5>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p style="color: var(--text-secondary);">Based on soil telemetry and satellite imagery, our neural
+                        network suggests:</p>
+                    <div class="d-flex gap-4 mt-3">
+                        <div class="text-center">
+                            <div style="font-size: 2rem;">🌽</div>
+                            <div style="color: var(--neon-green); font-weight: bold;">Maize</div>
+                            <small class="text-muted">95% Match</small>
+                        </div>
+                        <div class="text-center">
+                            <div style="font-size: 2rem;">🍅</div>
+                            <div style="color: var(--neon-green); font-weight: bold;">Hybrid Tomato</div>
+                            <small class="text-muted">88% Match</small>
+                        </div>
+                        <div class="text-center">
+                            <div style="font-size: 2rem;">🌶️</div>
+                            <div style="color: var(--neon-green); font-weight: bold;">Ghost Pepper</div>
+                            <small class="text-muted">82% Match</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn"
+                        style="background: rgba(188, 19, 254, 0.2); border: 1px solid var(--neon-purple); color: var(--neon-purple);">VIEW
+                        FULL REPORT</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analytics Charts Section -->
+<div class="charts-grid mb-4">
+    <!-- Revenue Trend Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">📈 REVENUE TRAJECTORY</h5>
+                <p class="chart-subtitle">6-Month Projection</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="revenueTrendChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Yield Prediction Chart (New) -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title" style="color: var(--neon-blue);">🔮 YIELD PREDICTION</h5>
+                <p class="chart-subtitle">AI Forecast vs Actual</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="yieldPredictionChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Selling Crops Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">🌟 TOP PERFORMERS</h5>
+                <p class="chart-subtitle">Market Demand Analysis</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="topCropsChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Stock Levels Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">📊 INVENTORY STATUS</h5>
+                <p class="chart-subtitle">Real-time Tracking</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="stockLevelsChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Add New Crop Section -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="glass-card">
+            <div class="card-header">
+                <h5 class="mb-0">➕ DEPLOY NEW CROP</h5>
+            </div>
+            <div class="card-body">
+                <form id="add-crop-form">
+                    <div class="mb-3">
+                        <label class="form-label">CROP DESIGNATION</label>
+                        <input type="text" class="form-control" id="crop-name" required
+                            placeholder="e.g. Quantum Potatoes">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">CATEGORY</label>
+                        <select class="form-select" id="crop-category">
+                            <option>Vegetables</option>
+                            <option>Fruits</option>
+                            <option>Grains</option>
+                            <option>Spices</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">UNIT PRICE (₹)</label>
+                        <input type="number" class="form-control" id="crop-price" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">QUANTITY (KG)</label>
+                        <input type="number" class="form-control" id="crop-quantity" step="0.01" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">IMAGE URL</label>
+                        <input type="text" class="form-control" id="crop-image" placeholder="https://...">
+                    </div>
+                    <button type="submit" class="btn w-100"
+                        style="background: var(--neon-green); color: black; font-weight: bold; font-family: 'Orbitron';">
+                        INITIATE LISTING
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Crops Grid -->
+    <div class="col-md-8">
+        <div class="glass-card">
+            <div class="card-header">
+                <h5 class="mb-0">🌾 ACTIVE INVENTORY</h5>
+            </div>
+            <div class="card-body">
+                <div class="crop-grid" id="crops-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Incoming Orders Section -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="glass-card">
+            <div class="card-header">
+                <h5 class="mb-0">📋 INCOMING TRANSMISSIONS (ORDERS)</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="modern-table" id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>RESTAURANT</th>
+                                <th>PAYLOAD</th>
+                                <th>VALUE</th>
+                                <th>STATUS</th>
+                                <th>TIMESTAMP</th>
+                                <th>PROTOCOL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let revenueChart, topCropsChart, stockLevelsChart, yieldChart;
+
+    async function loadAnalytics() {
+        const token = localStorage.getItem('access_token');
+        if (!token) return window.location.href = '/login.html';
+
+        try {
+            const analytics = await ChartUtils.fetchData('/api/farmers/analytics');
+            if (analytics) {
+                createCharts(analytics);
+            }
+        } catch (error) {
+            console.error('Error loading analytics:', error);
+        }
+    }
+
+    function createCharts(analytics) {
+        // Revenue Trend Chart
+        if (analytics.revenue_trend && analytics.revenue_trend.length > 0) {
+            const labels = analytics.revenue_trend.map(r =>
+                `${ChartUtils.getMonthName(r.month)}`
+            );
+            const data = analytics.revenue_trend.map(r => r.revenue);
+
+            revenueChart = ChartUtils.createLineChart('revenueTrendChart', labels, [{
+                label: 'Revenue (₹)',
+                data: data,
+                borderColor: '#00ff9d',
+                backgroundColor: 'rgba(0, 255, 157, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]);
+        }
+
+        // Yield Prediction Chart (Simulated Data for Demo)
+        const yieldLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+        const predictedYield = [1200, 1350, 1400, 1600, 1800, 2000];
+        const actualYield = [1150, 1300, 1450, 1550, 1750, 1950];
+
+        yieldChart = new Chart(document.getElementById('yieldPredictionChart'), {
+            type: 'line',
+            data: {
+                labels: yieldLabels,
+                datasets: [{
+                    label: 'AI Prediction',
+                    data: predictedYield,
+                    borderColor: '#00f3ff',
+                    borderDash: [5, 5],
+                    tension: 0.4
+                }, {
+                    label: 'Actual Yield',
+                    data: actualYield,
+                    borderColor: '#bc13fe',
+                    backgroundColor: 'rgba(188, 19, 254, 0.1)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#a0a0b0' } }
+                },
+                scales: {
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a0a0b0' } },
+                    x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a0a0b0' } }
+                }
+            }
+        });
+
+        // Top Selling Crops Pie Chart
+        if (analytics.top_selling_crops && analytics.top_selling_crops.length > 0) {
+            const labels = analytics.top_selling_crops.map(c => c.name);
+            const data = analytics.top_selling_crops.map(c => c.quantity);
+
+            topCropsChart = ChartUtils.createPieChart('topCropsChart', labels, data);
+        }
+
+        // Stock Levels Doughnut Chart
+        if (analytics.stock_levels && analytics.stock_levels.length > 0) {
+            const labels = analytics.stock_levels.map(s => s.category);
+            const data = analytics.stock_levels.map(s => s.stock);
+
+            stockLevelsChart = ChartUtils.createDoughnutChart('stockLevelsChart', labels, data);
+        }
+    }
+
+    async function loadCrops() {
+        const token = localStorage.getItem('access_token');
+        if (!token) return window.location.href = '/login.html';
+
+        const crops = await ChartUtils.fetchData('/api/farmers/crops');
+        const grid = document.getElementById('crops-grid');
+        grid.innerHTML = '';
+
+        if (!crops || crops.length === 0) {
+            grid.innerHTML = '<p class="text-muted">No crops listed yet. Add your first crop!</p>';
+            return;
+        }
+
+        // Load crop images mapping
+        let imageMap;
+        try {
+            const response = await fetch('/crop_images.json');
+            imageMap = await response.json();
+        } catch (error) {
+            console.error('Error loading crop images:', error);
+        }
+
+        crops.forEach(crop => {
+            let imageUrl = crop.image_url || imageMap?.default || 'https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=300&h=300&fit=crop';
+
+            if (!crop.image_url && imageMap) {
+                const cropName = crop.name.toLowerCase().trim();
+                for (const category in imageMap) {
+                    if (category !== 'default' && imageMap[category][cropName]) {
+                        imageUrl = imageMap[category][cropName];
+                        break;
+                    }
+                }
+            }
+
+            const card = document.createElement('div');
+            card.className = 'crop-card fade-in';
+            card.innerHTML = `
+                <div class="crop-image-container">
+                    <img src="${imageUrl}" alt="${crop.name}" class="crop-image" onerror="this.src='https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=300&h=300&fit=crop'">
+                    <span class="crop-badge">${crop.category}</span>
+                </div>
+                <div class="crop-content">
+                    <h5 class="crop-title">${crop.name}</h5>
+                    <div class="crop-info">
+                        <div class="crop-price">
+                            ${ChartUtils.formatCurrency(crop.price)}
+                            <span class="crop-unit">/kg</span>
+                        </div>
+                        <div class="crop-stock">
+                            <span class="crop-stock-label">Stock</span>
+                            <span class="crop-stock-value">${ChartUtils.formatNumber(crop.quantity)} kg</span>
+                        </div>
+                    </div>
+                    <div class="crop-actions">
+                        <button class="btn btn-sm btn-outline-danger w-100" onclick="deleteCrop(${crop.id})" style="border-color: var(--neon-red); color: var(--neon-red);">
+                            🗑️ TERMINATE
+                        </button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    async function loadOrders() {
+        const token = localStorage.getItem('access_token');
+        if (!token) return;
+
+        const orders = await ChartUtils.fetchData('/api/farmers/orders');
+        const tbody = document.querySelector('#orders-table tbody');
+        tbody.innerHTML = '';
+
+        if (!orders || orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No incoming transmissions</td></tr>';
+            return;
+        }
+
+        orders.forEach(order => {
+            let actionBtn = '';
+            let statusClass = 'badge-info';
+
+            if (order.status === 'Pending') {
+                actionBtn = `<button class="btn btn-sm" onclick="updateStatus(${order.id}, 'Accepted')" style="background: var(--neon-green); color: black;">✅ ACCEPT</button>`;
+                statusClass = 'badge-warning';
+            } else if (order.status === 'Accepted') {
+                actionBtn = `<button class="btn btn-sm" onclick="updateStatus(${order.id}, 'Out for delivery')" style="background: var(--neon-blue); color: black;">🚚 DEPLOY</button>`;
+                statusClass = 'badge-info';
+            } else if (order.status === 'Out for delivery') {
+                actionBtn = `<button class="btn btn-sm" onclick="updateStatus(${order.id}, 'Delivered')" style="background: var(--neon-purple); color: white;">✔️ FINALIZE</button>`;
+                statusClass = 'badge-primary';
+            } else if (order.status === 'Delivered') {
+                statusClass = 'badge-success';
+            }
+
+            const itemsCount = order.items ? order.items.length : 0;
+            const orderDate = new Date(order.created_at).toLocaleDateString('en-IN');
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong>#${order.id}</strong></td>
+                <td>${order.restaurant_name}</td>
+                <td>${itemsCount} items</td>
+                <td><strong>${ChartUtils.formatCurrency(order.total_price)}</strong></td>
+                <td><span class="badge ${statusClass}">${order.status}</span></td>
+                <td>${orderDate}</td>
+                <td>${actionBtn}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    document.getElementById('add-crop-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const token = localStorage.getItem('access_token');
+        const data = {
+            name: document.getElementById('crop-name').value,
+            category: document.getElementById('crop-category').value,
+            price: document.getElementById('crop-price').value,
+            quantity: document.getElementById('crop-quantity').value,
+            image_url: document.getElementById('crop-image').value
+        };
+
+        const response = await fetch('/api/farmers/crops', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify(data)
+        });
+
+        if (response.ok) {
+            document.getElementById('add-crop-form').reset();
+            await loadCrops();
+            await loadAnalytics();
+            alert('✅ Crop listed in the network!');
+        } else {
+            const error = await response.json();
+            alert('❌ Error: ' + (error.msg || 'Failed to add crop'));
+        }
+    });
+
+    async function deleteCrop(id) {
+        if (!confirm('Confirm deletion of this asset?')) return;
+
+        const token = localStorage.getItem('access_token');
+        const response = await fetch(`/api/farmers/crops/${id}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': 'Bearer ' + token }
+        });
+
+        if (response.ok) {
+            await loadCrops();
+            await loadAnalytics();
+            alert('✅ Asset terminated successfully!');
+        } else {
+            alert('❌ Error deleting asset');
+        }
+    }
+
+    async function updateStatus(id, status) {
+        const token = localStorage.getItem('access_token');
+        const response = await fetch(`/api/farmers/orders/${id}/status`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            },
+            body: JSON.stringify({ status })
+        });
+
+        if (response.ok) {
+            await loadOrders();
+            await loadAnalytics();
+            alert('✅ Protocol updated!');
+        } else {
+            alert('❌ Error updating protocol');
+        }
+    }
+
+    // Initialize dashboard
+    loadAnalytics();
+    loadCrops();
+    loadOrders();
+</script>
+{% endblock %}

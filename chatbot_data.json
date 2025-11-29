@@ -1,0 +1,61 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Greetings"],
+      "responses": ["Hello! How can I help you today?", "Hi there! Welcome to our platform."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you", "Goodbye", "Exit"],
+      "responses": ["Goodbye! Have a great day.", "See you soon!"]
+    },
+    {
+      "tag": "thanks",
+      "patterns": ["Thanks", "Thank you", "That's helpful"],
+      "responses": ["You're welcome!", "Happy to help!"]
+    },
+    {
+      "tag": "order_help",
+      "patterns": ["How do I place an order?", "I want to buy crops", "Ordering process"],
+      "responses": ["To place an order, log in as a Restaurant, browse the crops, add them to your cart, and checkout."]
+    },
+    {
+      "tag": "register_farmer",
+      "patterns": ["How to register as a farmer?", "Farmer signup", "I want to sell crops"],
+      "responses": ["Go to the registration page and select 'Farmer' as your role to start selling crops."]
+    },
+    {
+      "tag": "register_restaurant",
+      "patterns": ["How to register as a restaurant?", "Restaurant signup", "I want to buy food"],
+      "responses": ["Go to the registration page and select 'Restaurant' as your role to start buying fresh crops."]
+    },
+    {
+      "tag": "check_status",
+      "patterns": ["Where is my order?", "Check order status", "Track delivery"],
+      "responses": ["You can check your order status in the 'My Orders' section of your dashboard."]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What payment methods are accepted?",
+      "answer": "Currently, we support Cash on Delivery (COD) and direct bank transfers arranged between farmer and restaurant."
+    },
+    {
+      "question": "Is there a delivery fee?",
+      "answer": "Delivery terms are negotiated directly with the farmer. Some may offer free delivery for bulk orders."
+    },
+    {
+      "question": "Can I cancel my order?",
+      "answer": "You can cancel your order while it is still in 'Pending' status. Once accepted, please contact the farmer directly."
+    },
+    {
+      "question": "How do I reset my password?",
+      "answer": "Please contact the admin support to reset your password as we are currently updating our automated reset system."
+    },
+    {
+      "question": "Are the crops organic?",
+      "answer": "Many of our farmers list organic crops. Please check the crop description for specific details."
+    }
+  ]
+}

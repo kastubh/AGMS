@@ -1,0 +1,576 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Restaurant Dashboard Header -->
+<div class="row mb-4">
+    <div class="col-md-12 d-flex justify-content-between align-items-center">
+        <div>
+            <h2 class="text-gradient" style="font-size: 2.5rem;">🍽️ SUPPLY COMMAND</h2>
+            <p class="text-muted" style="font-family: 'Rajdhani'; font-size: 1.2rem;">NETWORK STATUS: <span
+                    style="color: var(--neon-blue);">CONNECTED</span></p>
+        </div>
+        <div class="d-flex gap-3">
+            <div class="text-end">
+                <small class="text-muted d-block">SPENDING EFFICIENCY</small>
+                <span style="color: var(--neon-green); font-family: 'Orbitron';">94.2%</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Smart Sourcing Widget (New) -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="glass-card" style="border-color: var(--neon-blue);">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 style="color: var(--neon-blue);">🤖 SMART SOURCING AI</h5>
+                <span class="badge badge-info">OPTIMIZATION ACTIVE</span>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <p style="color: var(--text-secondary);">AI analysis detected potential savings. Recommended
+                        actions:</p>
+                    <div class="d-flex gap-4 mt-3">
+                        <div class="d-flex align-items-center gap-3 p-3"
+                            style="background: rgba(0, 243, 255, 0.05); border-radius: 8px; border: 1px solid rgba(0, 243, 255, 0.2);">
+                            <div style="font-size: 2rem;">🥔</div>
+                            <div>
+                                <div style="color: var(--neon-blue); font-weight: bold;">Switch Potato Supplier</div>
+                                <small class="text-muted">Save ₹4.50/kg with <span
+                                        style="color: var(--text-primary);">GreenFields</span></small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 p-3"
+                            style="background: rgba(0, 243, 255, 0.05); border-radius: 8px; border: 1px solid rgba(0, 243, 255, 0.2);">
+                            <div style="font-size: 2rem;">📉</div>
+                            <div>
+                                <div style="color: var(--neon-blue); font-weight: bold;">Bulk Order Alert</div>
+                                <small class="text-muted">Tomatoes price dropping in 2 days</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn"
+                        style="background: rgba(0, 243, 255, 0.2); border: 1px solid var(--neon-blue); color: var(--neon-blue);">EXECUTE
+                        OPTIMIZATION</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analytics Charts Section -->
+<div class="charts-grid mb-4">
+    <!-- Order Timeline Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">📅 ACQUISITION TIMELINE</h5>
+                <p class="chart-subtitle">30-Day History</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="orderTimelineChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Spending by Category Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">💰 EXPENDITURE MATRIX</h5>
+                <p class="chart-subtitle">Category Distribution</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="spendingChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Top Suppliers Chart -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">⭐ PRIME SUPPLIERS</h5>
+                <p class="chart-subtitle">Volume Analysis</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="suppliersChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Delivery Success Rate -->
+    <div class="chart-card">
+        <div class="chart-header">
+            <div>
+                <h5 class="chart-title">✅ FULFILLMENT RATE</h5>
+                <p class="chart-subtitle">Network Reliability</p>
+            </div>
+        </div>
+        <div class="chart-container" style="display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center;">
+                <div style="font-size: 4rem; font-weight: 700; color: var(--neon-green); font-family: 'Orbitron'; text-shadow: 0 0 20px rgba(0, 255, 157, 0.5);"
+                    id="successRate">0%</div>
+                <p class="text-muted">SUCCESS PROBABILITY</p>
+                <div style="margin-top: 20px;">
+                    <span id="deliveredCount" style="color: var(--neon-green); font-weight: 600;">0</span> /
+                    <span id="totalOrders">0</span> PACKETS RECEIVED
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content Row -->
+<div class="row">
+    <!-- Filters Sidebar -->
+    <div class="col-md-3">
+        <div class="glass-card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">🔍 FILTER PROTOCOLS</h5>
+            </div>
+            <div class="card-body">
+                <form id="filter-form">
+                    <div class="mb-3">
+                        <label class="form-label">CATEGORY</label>
+                        <select class="form-select" id="filter-category">
+                            <option value="">All Categories</option>
+                            <option>Vegetables</option>
+                            <option>Fruits</option>
+                            <option>Grains</option>
+                            <option>Spices</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">MAX PRICE (₹)</label>
+                        <input type="number" class="form-control" id="filter-price" placeholder="No limit">
+                    </div>
+                    <button type="submit" class="btn w-100"
+                        style="background: var(--neon-blue); color: black; font-weight: bold;">APPLY FILTERS</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Cart Preview -->
+        <div class="glass-card card-elevated sticky-top" style="top: 20px; border-color: var(--neon-green);">
+            <div class="card-header">
+                <h5 class="mb-0" style="color: var(--neon-green);">🛒 ACQUISITION CART</h5>
+            </div>
+            <div class="card-body">
+                <ul id="cart-list" class="list-group mb-3"
+                    style="max-height: 300px; overflow-y: auto; background: transparent;">
+                    <li class="list-group-item text-muted text-center"
+                        style="background: transparent; border-color: rgba(255,255,255,0.1);">Cart is empty</li>
+                </ul>
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>TOTAL VALUE:</strong>
+                    <strong id="cart-total" style="color: var(--neon-green);">₹0.00</strong>
+                </div>
+                <button class="btn w-100" onclick="placeOrder()" id="checkout-btn" disabled
+                    style="background: var(--neon-green); color: black; font-weight: bold; font-family: 'Orbitron';">
+                    💳 INITIATE TRANSFER
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crops Gallery -->
+    <div class="col-md-9">
+        <div class="glass-card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">🌱 AVAILABLE ASSETS</h5>
+            </div>
+            <div class="card-body">
+                <div class="crop-grid" id="crops-grid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- My Orders Section -->
+        <div class="glass-card">
+            <div class="card-header">
+                <h5 class="mb-0">📦 TRANSACTION LOG</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="modern-table" id="my-orders-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>SOURCE</th>
+                                <th>PAYLOAD</th>
+                                <th>VALUE</th>
+                                <th>STATUS</th>
+                                <th>TIMESTAMP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let cart = [];
+    let cropImageMap = null;
+
+    async function loadAnalytics() {
+        const token = localStorage.getItem('access_token');
+        if (!token) return;
+
+        try {
+            const analytics = await ChartUtils.fetchData('/api/restaurants/analytics');
+            if (analytics) {
+                createCharts(analytics);
+            }
+        } catch (error) {
+            console.error('Error loading analytics:', error);
+        }
+    }
+
+    function createCharts(analytics) {
+        // Sample Data Generators
+        const generateRandomData = (count, min, max) => Array.from({ length: count }, () => Math.floor(Math.random() * (max - min + 1) + min));
+
+        // Order Timeline Chart
+        let timelineLabels = [];
+        let timelineCounts = [];
+        let timelineTotals = [];
+
+        if (analytics.order_timeline && analytics.order_timeline.length > 0) {
+            timelineLabels = analytics.order_timeline.map(o => {
+                const date = new Date(o.date);
+                return `${date.getDate()}/${date.getMonth() + 1}`;
+            });
+            timelineCounts = analytics.order_timeline.map(o => o.count);
+            timelineTotals = analytics.order_timeline.map(o => o.total);
+        } else {
+            // Generate Sample Data
+            const days = 10;
+            const today = new Date();
+            for (let i = days; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(d.getDate() - i);
+                timelineLabels.push(`${d.getDate()}/${d.getMonth() + 1}`);
+            }
+            timelineCounts = generateRandomData(days + 1, 1, 8);
+            timelineTotals = generateRandomData(days + 1, 500, 5000);
+        }
+
+        ChartUtils.createLineChart('orderTimelineChart', timelineLabels, [
+            {
+                label: 'Orders',
+                data: timelineCounts,
+                borderColor: '#00f3ff',
+                yAxisID: 'y',
+                tension: 0.4
+            },
+            {
+                label: 'Spending (₹)',
+                data: timelineTotals,
+                borderColor: '#ff9900',
+                yAxisID: 'y1',
+                tension: 0.4
+            }
+        ], {
+            scales: {
+                y: { type: 'linear', position: 'left', grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#a0a0b0' } },
+                y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#a0a0b0' } }
+            }
+        });
+
+        // Spending by Category Doughnut Chart
+        let spendingLabels = [];
+        let spendingData = [];
+
+        if (analytics.spending_by_category && analytics.spending_by_category.length > 0) {
+            spendingLabels = analytics.spending_by_category.map(c => c.category);
+            spendingData = analytics.spending_by_category.map(c => c.amount);
+        } else {
+            // Sample Data
+            spendingLabels = ['Vegetables', 'Fruits', 'Grains', 'Spices', 'Exotic'];
+            spendingData = [15000, 8000, 12000, 5000, 3000];
+        }
+
+        ChartUtils.createDoughnutChart('spendingChart', spendingLabels, spendingData);
+
+        // Top Suppliers Bar Chart
+        let supplierLabels = [];
+        let supplierData = [];
+
+        if (analytics.top_suppliers && analytics.top_suppliers.length > 0) {
+            supplierLabels = analytics.top_suppliers.map(s => s.supplier);
+            supplierData = analytics.top_suppliers.map(s => s.orders);
+        } else {
+            // Sample Data
+            supplierLabels = ['GreenFields', 'SunnyVale', 'OrganicHub', 'FreshFarms', 'NatureBest'];
+            supplierData = [45, 32, 28, 15, 10];
+        }
+
+        ChartUtils.createBarChart('suppliersChart', supplierLabels, [{
+            label: 'Orders',
+            data: supplierData,
+            backgroundColor: 'rgba(0, 243, 255, 0.6)',
+            borderColor: '#00f3ff',
+            borderWidth: 1
+        }]);
+
+        // Delivery Success Rate
+        if (analytics.delivery_success_rate !== undefined) {
+            document.getElementById('successRate').textContent = analytics.delivery_success_rate + '%';
+            document.getElementById('deliveredCount').textContent = analytics.delivered_orders || 0;
+            document.getElementById('totalOrders').textContent = analytics.total_orders || 0;
+        } else {
+            // Sample Data
+            document.getElementById('successRate').textContent = '98%';
+            document.getElementById('deliveredCount').textContent = '142';
+            document.getElementById('totalOrders').textContent = '145';
+        }
+    }
+
+    async function loadCrops(filters = {}) {
+        let url = '/api/crops?';
+        if (filters.category) url += `category=${filters.category}&`;
+        if (filters.price) url += `max_price=${filters.price}&`;
+
+        const crops = await fetch(url).then(r => r.json());
+        const grid = document.getElementById('crops-grid');
+        grid.innerHTML = '';
+
+        if (!crops || crops.length === 0) {
+            grid.innerHTML = '<p class="text-muted text-center">No assets available</p>';
+            return;
+        }
+
+        // Load crop images if not already loaded
+        if (!cropImageMap) {
+            try {
+                const response = await fetch('/crop_images.json');
+                cropImageMap = await response.json();
+            } catch (error) {
+                console.error('Error loading crop images:', error);
+            }
+        }
+
+        crops.forEach(crop => {
+            // Get crop image
+            let imageUrl = crop.image_url || cropImageMap?.default || 'https://images.unsplash.com/photo-5973629251234-56789abcd?w=300';
+
+            if (!crop.image_url && cropImageMap) {
+                const cropName = crop.name.toLowerCase().trim();
+                for (const category in cropImageMap) {
+                    if (category !== 'default' && cropImageMap[category][cropName]) {
+                        imageUrl = cropImageMap[category][cropName];
+                        break;
+                    }
+                }
+            }
+
+            const card = document.createElement('div');
+            card.className = 'crop-card fade-in';
+            card.innerHTML = `
+                <div class="crop-image-container">
+                    <img src="${imageUrl}" alt="${crop.name}" class="crop-image" onerror="this.src='https://images.unsplash.com/photo-1597362925123-77861d3fbac7?w=300&h=300&fit=crop'">
+                    <span class="crop-badge">${crop.category}</span>
+                </div>
+                <div class="crop-content">
+                    <h5 class="crop-title">${crop.name}</h5>
+                    <div class="crop-info">
+                        <div class="crop-price">
+                            ${ChartUtils.formatCurrency(crop.price)}
+                            <span class="crop-unit">/kg</span>
+                        </div>
+                        <div class="crop-stock">
+                            <span class="crop-stock-label">Available</span>
+                            <span class="crop-stock-value">${ChartUtils.formatNumber(crop.quantity)} kg</span>
+                        </div>
+                    </div>
+                    <p class="crop-farmer">
+                        <span class="crop-farmer-icon">👨‍🌾</span> ${crop.farmer_name}
+                    </p>
+                    <div class="crop-actions">
+                        <input type="number" class="form-control form-control-sm mb-2" value="1" min="1" max="${crop.quantity}" id="qty-${crop.id}" style="text-align: center;">
+                        <button class="btn w-100" onclick="addToCart(${crop.id}, '${crop.name}', ${crop.price}, ${crop.quantity})" style="border: 1px solid var(--neon-green); color: var(--neon-green);">
+                            🛒 ADD TO CART
+                        </button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function addToCart(id, name, price, maxQty) {
+        const qtyInput = document.getElementById(`qty-${id}`);
+        const qty = parseFloat(qtyInput.value);
+
+        if (qty > maxQty) {
+            alert(`Only ${maxQty} kg available`);
+            return;
+        }
+
+        const existing = cart.find(item => item.crop_id === id);
+        if (existing) {
+            existing.quantity += qty;
+        } else {
+            cart.push({ crop_id: id, name, price, quantity: qty });
+        }
+
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const list = document.getElementById('cart-list');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        list.innerHTML = '';
+        let total = 0;
+
+        if (cart.length === 0) {
+            list.innerHTML = '<li class="list-group-item text-muted text-center" style="background: transparent; border: none;">Cart is empty</li>';
+            checkoutBtn.disabled = true;
+        } else {
+            checkoutBtn.disabled = false;
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                li.style.background = 'rgba(255,255,255,0.05)';
+                li.style.borderColor = 'rgba(255,255,255,0.1)';
+                li.style.color = 'var(--text-primary)';
+                li.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong><br>
+                        <small style="color: var(--text-secondary);">${item.quantity} kg × ₹${item.price}</small>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <strong style="color: var(--neon-green);">₹${itemTotal.toFixed(2)}</strong>
+                        <button class="btn btn-sm btn-danger" onclick="removeFromCart(${index})" style="padding: 0 5px;">×</button>
+                    </div>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        document.getElementById('cart-total').textContent = ChartUtils.formatCurrency(total);
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+    }
+
+    async function placeOrder() {
+        if (cart.length === 0) {
+            alert('Cart is empty');
+            return;
+        }
+
+        const token = localStorage.getItem('access_token');
+        if (!token) {
+            alert('Please login first');
+            return window.location.href = '/login.html';
+        }
+
+        try {
+            const response = await fetch('/api/orders', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + token
+                },
+                body: JSON.stringify({ items: cart })
+            });
+
+            const data = await response.json();
+            if (response.ok) {
+                alert('✅ Transfer initiated successfully!');
+                cart = [];
+                updateCartUI();
+                loadOrders();
+                loadCrops();
+                loadAnalytics();
+            } else {
+                alert('❌ ' + (data.msg || 'Error placing order'));
+            }
+        } catch (error) {
+            alert('❌ Error placing order');
+            console.error(error);
+        }
+    }
+
+    async function loadOrders() {
+        const token = localStorage.getItem('access_token');
+        if (!token) return;
+
+        let orders = await ChartUtils.fetchData('/api/my-orders');
+        const tbody = document.querySelector('#my-orders-table tbody');
+        tbody.innerHTML = '';
+
+        if (!orders || orders.length === 0) {
+            // Generate Sample Transactions for Demo
+            orders = [
+                { id: 1024, farmer_id: 42, items: [1, 2, 3], total_price: 4500.00, status: 'Delivered', created_at: new Date(Date.now() - 86400000 * 2).toISOString() },
+                { id: 1025, farmer_id: 18, items: [1, 2], total_price: 1250.50, status: 'Out for delivery', created_at: new Date(Date.now() - 86400000 * 1).toISOString() },
+                { id: 1026, farmer_id: 42, items: [1], total_price: 850.00, status: 'Pending', created_at: new Date().toISOString() },
+                { id: 1021, farmer_id: 55, items: [1, 2, 3, 4], total_price: 12400.00, status: 'Delivered', created_at: new Date(Date.now() - 86400000 * 5).toISOString() },
+                { id: 1018, farmer_id: 33, items: [1, 2], total_price: 3200.00, status: 'Delivered', created_at: new Date(Date.now() - 86400000 * 8).toISOString() }
+            ];
+        }
+
+        orders.forEach(order => {
+            let statusClass = 'badge-info';
+            let statusColor = 'var(--neon-blue)';
+
+            switch (order.status) {
+                case 'Delivered':
+                    statusClass = 'badge-success';
+                    statusColor = 'var(--neon-green)';
+                    break;
+                case 'Pending':
+                    statusClass = 'badge-warning';
+                    statusColor = 'var(--neon-orange)'; // Assuming orange exists or fallback
+                    break;
+                case 'Out for delivery':
+                    statusClass = 'badge-primary';
+                    statusColor = 'var(--neon-blue)';
+                    break;
+            }
+
+            const itemsCount = order.items ? order.items.length : 0;
+            const orderDate = new Date(order.created_at).toLocaleDateString('en-IN');
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><strong style="color: var(--neon-blue);">#${order.id}</strong></td>
+                <td>Farmer #${order.farmer_id}</td>
+                <td>${itemsCount} items</td>
+                <td><strong>${ChartUtils.formatCurrency(order.total_price)}</strong></td>
+                <td><span class="badge" style="background-color: ${statusColor}; color: black;">${order.status}</span></td>
+                <td>${orderDate}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    document.getElementById('filter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const category = document.getElementById('filter-category').value;
+        const price = document.getElementById('filter-price').value;
+        loadCrops({ category, price });
+    });
+
+    // Initialize dashboard
+    loadAnalytics();
+    loadCrops();
+    loadOrders();
+</script>
+{% endblock %}

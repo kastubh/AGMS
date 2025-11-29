@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HarvestHub - Future of Farming</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: rgba(10, 10, 15, 0.9); border-bottom: 1px solid rgba(0, 255, 157, 0.1);">
+        <div class="container">
+            <a class="navbar-brand" href="#" style="font-family: 'Orbitron', sans-serif; letter-spacing: 1px;">
+                <img src="{{ url_for('static', filename='logo.svg') }}" alt="HarvestHub Logo" style="filter: drop-shadow(0 0 5px #00ff9d);">
+                Harvest<span class="text-gradient">Hub</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" id="nav-links">
+                    <!-- Links will be populated by JS based on role -->
+                    <li class="nav-item"><a class="nav-link" href="/login.html">Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/register.html">Register</a></li>
+                </ul>
+                <button class="btn btn-outline-light ms-2" id="logout-btn" style="display: none; border-color: var(--neon-red); color: var(--neon-red);">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Chatbot Widget -->
+    <div id="chatbot-widget" class="glass-card" style="position: fixed; bottom: 80px; right: 20px; width: 350px; padding: 0; z-index: 1000; display: none;">
+        <div class="card-header d-flex justify-content-between align-items-center"
+            id="chatbot-header" style="padding: 15px; background: rgba(0, 243, 255, 0.1);">
+            <span style="font-family: 'Orbitron'; color: var(--neon-blue);">🤖 AI Assistant</span>
+            <button type="button" class="btn-close btn-close-white" id="close-chat"></button>
+        </div>
+        <div class="card-body" id="chatbot-messages" style="height: 300px; overflow-y: auto; padding: 15px;">
+            <div class="message bot-message" style="background: rgba(0, 255, 157, 0.1); color: var(--neon-green); padding: 10px; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(0, 255, 157, 0.3);">
+                System Online. How can I assist you today?
+            </div>
+        </div>
+        <div class="card-footer" style="padding: 15px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div class="input-group">
+                <input type="text" id="chat-input" class="form-control" placeholder="Enter command..." style="background: rgba(0,0,0,0.5); border-color: var(--neon-blue); color: white;">
+                <button class="btn" id="send-chat" style="background: var(--neon-blue); color: black; font-weight: bold;">Send</button>
+            </div>
+        </div>
+    </div>
+    <button id="chatbot-toggle" class="btn rounded-circle shadow glow" style="position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; background: var(--neon-blue); border: none; z-index: 1000; font-size: 24px;">💬</button>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

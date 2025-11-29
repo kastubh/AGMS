@@ -1,0 +1,1 @@
+# Placeholder for farmer blueprint
